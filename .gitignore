@@ -1,0 +1,43 @@
+# LaTeX build artifacts
+/main.aux
+/main.bbl
+/main.bbl-SAVE-ERROR
+/main.bcf
+/main.blg
+/main.dvi
+/main.fdb_latexmk
+/main.fls
+/main.log
+/main.out
+/main.pdf
+/main.run.xml
+/main.synctex.gz
+/main.synctex(busy)
+/main.toc
+/main.xdv
+
+# latexmk / biber intermediates
+*.synctex.gz
+*.synctex(busy)
+*.fdb_latexmk
+*.fls
+*.run.xml
+*.bcf
+*.bbl
+*.blg
+*.xdv
+
+# Auxiliary files from included chapters (if compiled standalone)
+chapters/*.aux
+chapters/*.log
+chapters/*.out
+chapters/*.toc
+chapters/*.pdf
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
