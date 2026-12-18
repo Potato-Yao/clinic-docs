@@ -39,38 +39,37 @@
 
 \subsection{系统规模}
 
-\begin{longtable}{@{}lrrrrr@{}}
-    \caption{各项目代码量（排除 CSS/JSON/YAML/SVG/Markdown/TOML/sln/MSBuild）}
-    \label{tab:project-code}\\
-    \toprule
-    项目 & 文件数 & 代码行 & 注释行 & 空行 & 总行数 \\
-    \midrule
-    \endfirsthead
+ \begin{longtable}{@{}lrrrrr@{}}
+   \caption{各项目代码量（排除 CSS/JSON/YAML/SVG/Markdown/TOML/sln/MSBuild）}
+   \label{tab:project-code}\\
+   \toprule
+   项目 & 文件数 & 代码行 & 注释行 & 空行 & 总行数 \\
+   \midrule
+   \endfirsthead
 
-    \multicolumn{6}{@{}l}{\small 表~\thetable（续）}\\
-    \toprule
-    项目 & 文件数 & 代码行 & 注释行 & 空行 & 总行数 \\
-    \midrule
-    \endhead
+   \multicolumn{6}{@{}l}{\small 表~\thetable（续）}\\
+   \toprule
+   项目 & 文件数 & 代码行 & 注释行 & 空行 & 总行数 \\
+   \midrule
+   \endhead
 
-    \midrule
-    \multicolumn{6}{r@{}}{\small 续下页} \\
-    \endfoot
+   \midrule
+   \multicolumn{6}{r@{}}{\small 续下页} \\
+   \endfoot
 
-    \bottomrule
-    \endlastfoot
+   \bottomrule
+   \endlastfoot
 
-    clinic30                  &   6 &  1,328 &    36 &  102 &  1,466 \\
-    clinic\_admin\_frontend   &  90 & 11,926 &   284 & 1,312 & 13,522 \\
-    clinic-backend            & 302 & 57,371 & 1,781 & 5,754 & 64,906 \\
-    clinic\_dingtalk\_frontend & 78 &  5,013 &    63 &   656 &  5,732 \\
-    clinic\_guest\_test\_frontend & 30 & 2,069 & 28 & 174 & 2,271 \\
-    clinic-health-monitor     &  17 &  2,780 &    41 &   362 &  3,183 \\
-    clinic\_proxy\_dingtalk   &   2 &    372 &     6 &    27 &    405 \\
-    message-gateway           &  50 &  8,410 &   241 &   981 &  9,632 \\
-    multimeter                &  26 &  5,732 &    13 &   623 &  6,368 \\
-    \midrule
-    \textbf{合计}            & \textbf{601} & \textbf{95,001} & \textbf{2,493} & \textbf{9,991} & \textbf{107,485} \\
+   clinic30                  &   6 &  1,328 &    36 &  102 &  1,466 \\
+   clinic\_admin\_frontend   &  90 & 11,926 &   284 & 1,312 & 13,522 \\
+   clinic-backend            & 302 & 57,371 & 1,781 & 5,754 & 64,906 \\
+   clinic\_dingtalk\_frontend & 78 &  5,013 &    63 &   656 &  5,732 \\
+   clinic\_guest\_test\_frontend & 30 & 2,069 & 28 & 174 & 2,271 \\
+   clinic-health-monitor     &  17 &  2,780 &    41 &   362 &  3,183 \\
+   message-gateway           &  50 &  8,410 &   241 &   981 &  9,632 \\
+   multimeter                &  26 &  5,732 &    13 &   623 &  6,368 \\
+   \midrule
+   \textbf{合计}            & \textbf{599} & \textbf{94,629} & \textbf{2,487} & \textbf{9,964} & \textbf{107,080} \\
 \end{longtable}
 
 \begin{longtable}{@{}lrrl@{}}
@@ -94,19 +93,18 @@
    \bottomrule
    \endlastfoot
 
-   Go                        & 67,750 & 71.3\% & clinic-backend 56,597 \\
-   Vue                       & 10,368 & 10.9\% & clinic\_admin\_frontend 7,869 \\
+   Go                        & 67,750 & 71.6\% & clinic-backend 56,597 \\
+   Vue                       & 10,368 & 11.0\% & clinic\_admin\_frontend 7,869 \\
    TypeScript                &  7,211 &  7.6\% & clinic\_dingtalk\_frontend 2,919 \\
    Rust                      &  5,310 &  5.6\% & multimeter 5,310 \\
    Shell                     &  2,282 &  2.4\% & clinic30 1,328 \\
    JavaScript                &  1,331 &  1.4\% & clinic\_admin\_frontend 1,228 \\
-   C\#                       &    344 &  0.4\% & clinic\_proxy\_dingtalk 344 \\
    PowerShell                &    201 &  0.2\% & multimeter 201 \\
-   Dockerfile                &    101 &  0.1\% & clinic\_proxy\_dingtalk 28 \\
+   Dockerfile                &     73 &  0.1\% & clinic-health-monitor 19 \\
    WebGPU Shader Language    &     56 &  0.1\% & clinic\_guest\_test\_frontend 28 \\
    HTML                      &     47 &  0.0\% & clinic\_admin\_frontend 19 \\
    \midrule
-   \textbf{合计}            & \textbf{95,001} & \textbf{100\%} & --- \\
+   \textbf{合计}            & \textbf{94,629} & \textbf{100\%} & --- \\
 \end{longtable}
 
 \subsection{开发环境和工具}
@@ -120,8 +118,18 @@ Deepseek v4.1 flash 1017到Deepseek v4.1 flash 1214的过程。
 
 前端：Vue3、TypeScript、Vite。
 
-本地压力测试和硬件信息监测程序：Rust、Tokio、Wgpu。
+本地探针程序：Rust、Tokio、Wgpu。
 
 \section{系统的运行与部署}
 
 \subsection{运行环境}
+
+体验版服务运行于我个人的实体服务器上。我的服务器借助Proxmox Virtual Environment实现纯虚拟化，运行体验版服务是一台LXC虚拟机，系统共享了PVE基座的\textrm{Debian GNU/Linux 13 (trixie)}，内核版本\textrm{7.0.14-32-pve}。虚拟机分配了2个vCPU（物理CPU为AMD R9 9950X）、4GB内存和20GB储存。
+
+体验版服务使用的云服务仅有Deepseek官方API。
+
+\subsection{系统部署}
+
+本项目中每个服务都在其Github仓库有最新的Docker image，以及对应的示例Docker配置文件、示例\textrm{.env}文件和Docker compose文件。本地部署推荐使用Docker compose自动下载并运行所需容器。本项目仅需启动\textrm{clinic-demo-auth}、\textrm{clinic-backend}、\textrm{clinic\_admin\_frontend}和\textrm{clinic\_dingtalk\_frontend}即可完整体验，其它服务根据需求部署即可。
+
+体验版服务使用Quadlet和Rootless Podman管理容器，部署了全套服务。
