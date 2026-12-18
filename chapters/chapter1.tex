@@ -1,12 +1,12 @@
 \chapter{项目概述}
 
-\section{系统概述}
+\section{项目简介}
 
 本项目是网络开拓者协会电脑诊所的后台管理系统，围绕诊所实际工作的流程和需要，为电脑诊所提供了工单审批、处理、后续记录全流程，以及预约时间、公告、场地等的管理功能，以及对值班同学、工单审批人员和预约同学的提醒功能。本项目引入Agent，实现了工单自动分类和液金电脑预警等功能。本项目接入了学校i北理平台\footnote{即i北理“电脑义诊”服务。}，自九月初上线后，一直在稳定运行。
 
 本项目由若干服务组成，基于对诊所系统流量的考虑，为了简化开发和运维成本，我并没有采用标准的微服务架构，而仅仅是将消息网关等可以与服务器其它服务共享的服务拆分出来，实际上是一种混合架构。
 
-项目的主体是单体后端服务\textrm{clinic-backend}。前端有：管理员前端\textrm{clinic\_admin\_frontend}、i北理预约前端\textrm{clinic\_dingtalk\_frontend}、压力测试前端\textrm{clinic\_guest\_test\_frontend}。除此以外，还有本地压力测试和硬件信息监测工具\textrm{multimeter}、通用消息网关服务\textrm{message-gateway}、诊所后台探活提醒服务\textrm{clinic-health-monitor}、一键本地配置上述若干服务方便本地开发的\textrm{clinic30}。此外，还有服务\textrm{clinic\_proxy\_dingtalk}作为学校服务器和网协服务器之间的代理，但其并非由我开发，且存在并运行已久。
+项目的核心是单体后端服务\textrm{clinic-backend}。前端有：管理员前端\textrm{clinic\_admin\_frontend}、i北理预约前端\textrm{clinic\_dingtalk\_frontend}、压力测试前端\textrm{clinic\_guest\_test\_frontend}。除此以外，还有本地压力测试和硬件信息监测工具\textrm{multimeter}、通用消息网关服务\textrm{message-gateway}、诊所后台探活提醒服务\textrm{clinic-health-monitor}、一键本地配置上述若干服务方便本地开发的\textrm{clinic30}。此外，还有服务\textrm{clinic\_proxy\_dingtalk}作为学校服务器和网协服务器之间的代理，但其并非由我开发，且存在并运行已久。
 
 \begin{table}[htbp]
     \centering
@@ -31,13 +31,13 @@
 
 本项目对数据库进行了大量优化，保证了极高的并发能力；针对网络开拓者协会协会服务器的真实结构，进行了特定优化，保证了服务的高可用性。
 
-\section{系统访问地址}
+\section{项目访问地址}
 
 本项目真实部署在网协服务器上，需要网协通行证才可访问。我同时也同步部署在了个人服务器上，可以访问\textrm{https://clinic.longbutcheapdomain.fun}以体验（注：体验服务仅开放至2027年1月26日）。
 
 \section{项目规模与开发平台}
 
-\subsection{系统规模}
+\subsection{项目规模}
 
  \begin{longtable}{@{}lrrrrr@{}}
    \caption{各项目代码量（排除 CSS/JSON/YAML/SVG/Markdown/TOML/sln/MSBuild）}
