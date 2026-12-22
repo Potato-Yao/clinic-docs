@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 345" width="640" height="345">
+  <defs>
+    <!-- Classic CS Textbook Monochrome Icon Library (Pure Black Ink + Pure White Fill, Zero Shadows) -->
+
+    <!-- 1. Frontend / Client Icon (Classic Textbook Monitor) -->
+    <g id="icon-frontend" fill="#ffffff" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-17" y="-15" width="34" height="23" rx="1.5" stroke-width="2.2" />
+      <rect x="-13" y="-11" width="26" height="15" stroke-width="1.4" />
+      <line x1="-4" y1="8" x2="-4" y2="13" stroke-width="2.2" />
+      <line x1="4" y1="8" x2="4" y2="13" stroke-width="2.2" />
+      <line x1="-11" y1="13" x2="11" y2="13" stroke-width="2.4" />
+    </g>
+
+    <!-- 2. Proxy / Router Icon (Classic Circular Router / Relay) -->
+    <g id="icon-proxy" fill="#ffffff" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="0" cy="0" r="16.5" stroke-width="2.2" />
+      <line x1="-9.5" y1="-4.5" x2="8" y2="-4.5" stroke-width="2" />
+      <polygon points="11,-4.5 5.5,-8 5.5,-1" fill="#000000" stroke="none" />
+      <line x1="9.5" y1="4.5" x2="-8" y2="4.5" stroke-width="2" />
+      <polygon points="-11,4.5 -5.5,1 -5.5,8" fill="#000000" stroke="none" />
+    </g>
+
+    <!-- 3. Backend / Server Icon (Classic Textbook Upright Rack Server) -->
+    <g id="icon-backend" fill="#ffffff" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-17" y="-19" width="34" height="38" rx="1.5" stroke-width="2.4" />
+      <line x1="-17" y1="-6.5" x2="17" y2="-6.5" stroke-width="1.8" />
+      <line x1="-17" y1="6.5" x2="17" y2="6.5" stroke-width="1.8" />
+      <circle cx="-10.5" cy="-12.5" r="1.8" fill="#000000" stroke="none" />
+      <line x1="-4" y1="-12.5" x2="10.5" y2="-12.5" stroke-width="2" />
+      <circle cx="-10.5" cy="0" r="1.8" fill="#000000" stroke="none" />
+      <line x1="-4" y1="0" x2="10.5" y2="0" stroke-width="2" />
+      <circle cx="-10.5" cy="12.5" r="1.8" fill="#000000" stroke="none" />
+      <line x1="-4" y1="12.5" x2="10.5" y2="12.5" stroke-width="2" />
+    </g>
+
+    <!-- 4. Database Icon (Classic Textbook Sliced Cylinder) -->
+    <g id="icon-database" fill="#ffffff" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -15 -12 L -15 12 C -15 15 -8.3 17.5 0 17.5 C 8.3 17.5 15 15 15 12 L 15 -12 Z" stroke-width="2.2" />
+      <ellipse cx="0" cy="-12" rx="15" ry="4.8" stroke-width="2.2" />
+      <path d="M -15 -4 C -15 -1 -8.3 1.5 0 1.5 C 8.3 1.5 15 -1 15 -4" fill="none" stroke-width="2" />
+      <path d="M -15 4 C -15 7 -8.3 9.5 0 9.5 C 8.3 9.5 15 7 15 4" fill="none" stroke-width="2" />
+    </g>
+  </defs>
+
+  <!-- Pure white background -->
+  <rect x="0" y="0" width="640" height="345" fill="#ffffff" />
+
+  <!-- Connectors -->
+  <g fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 旧版钉钉前端 — proxy -->
+    <line x1="415" y1="62" x2="415" y2="109" />
+    <!-- 旧版管理前端 — 后端 -->
+    <path d="M 125 148 L 125 175 L 260 175 L 260 197" />
+    <!-- proxy — 后端 -->
+    <path d="M 415 150 L 415 175 L 280 175 L 280 197" />
+    <!-- 后端 — PostgreSQL -->
+    <line x1="270" y1="244" x2="270" y2="290" />
+  </g>
+
+  <!-- Node 1: 旧版钉钉前端 -->
+  <g transform="translate(415, 44)">
+    <use href="#icon-frontend" />
+    <text x="28" y="-2" font-size="14" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">旧版钉钉前端</text>
+    <text x="28" y="15" font-size="11.5" fill="#444444" font-family="monospace">clinic_dingtalk_frontend</text>
+  </g>
+
+  <!-- Node 2: 旧版管理前端 -->
+  <g transform="translate(125, 130)">
+    <use href="#icon-frontend" />
+    <text x="28" y="-2" font-size="14" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">旧版管理前端</text>
+    <text x="28" y="15" font-size="11.5" fill="#444444" font-family="monospace">clinic_admin_ng</text>
+  </g>
+
+  <!-- Node 3: 钉钉代理 (proxy) -->
+  <g transform="translate(415, 130)">
+    <use href="#icon-proxy" />
+    <text x="28" y="-2" font-size="14" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">钉钉代理 (proxy)</text>
+    <text x="28" y="15" font-size="11.5" fill="#444444" font-family="monospace">clinic_proxy_dingtalk</text>
+  </g>
+
+  <!-- Node 4: 后端 clinic_django -->
+  <g transform="translate(270, 220)">
+    <use href="#icon-backend" />
+    <text x="30" y="-2" font-size="15.5" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">后端</text>
+    <text x="30" y="16" font-size="12.5" font-weight="600" fill="#333333" font-family="monospace">clinic_django</text>
+  </g>
+
+  <!-- Node 5: PostgreSQL -->
+  <g transform="translate(270, 312)">
+    <use href="#icon-database" />
+    <text x="28" y="5" font-size="14" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">PostgreSQL</text>
+  </g>
+</svg>
