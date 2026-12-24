@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 408" width="640" height="408">
+  <defs>
+    <!-- Classic CS Textbook Monochrome Icon Library (Pure Black Ink + Pure White Fill, Zero Shadows) -->
+
+    <!-- 1. Frontend / Client Icon (Classic Textbook Monitor) -->
+    <g id="icon-frontend" fill="#ffffff" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-17" y="-15" width="34" height="23" rx="1.5" stroke-width="2.2" />
+      <rect x="-13" y="-11" width="26" height="15" stroke-width="1.4" />
+      <line x1="-4" y1="8" x2="-4" y2="13" stroke-width="2.2" />
+      <line x1="4" y1="8" x2="4" y2="13" stroke-width="2.2" />
+      <line x1="-11" y1="13" x2="11" y2="13" stroke-width="2.4" />
+    </g>
+
+    <!-- 2. Proxy / Router Icon (Classic Circular Router / Relay) -->
+    <g id="icon-proxy" fill="#ffffff" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="0" cy="0" r="16.5" stroke-width="2.2" />
+      <line x1="-9.5" y1="-4.5" x2="8" y2="-4.5" stroke-width="2" />
+      <polygon points="11,-4.5 5.5,-8 5.5,-1" fill="#000000" stroke="none" />
+      <line x1="9.5" y1="4.5" x2="-8" y2="4.5" stroke-width="2" />
+      <polygon points="-11,4.5 -5.5,1 -5.5,8" fill="#000000" stroke="none" />
+    </g>
+
+    <!-- 3. Backend / Server Icon (Classic Textbook Upright Rack Server) -->
+    <g id="icon-backend" fill="#ffffff" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="-17" y="-19" width="34" height="38" rx="1.5" stroke-width="2.4" />
+      <line x1="-17" y1="-6.5" x2="17" y2="-6.5" stroke-width="1.8" />
+      <line x1="-17" y1="6.5" x2="17" y2="6.5" stroke-width="1.8" />
+      <circle cx="-10.5" cy="-12.5" r="1.8" fill="#000000" stroke="none" />
+      <line x1="-4" y1="-12.5" x2="10.5" y2="-12.5" stroke-width="2" />
+      <circle cx="-10.5" cy="0" r="1.8" fill="#000000" stroke="none" />
+      <line x1="-4" y1="0" x2="10.5" y2="0" stroke-width="2" />
+      <circle cx="-10.5" cy="12.5" r="1.8" fill="#000000" stroke="none" />
+      <line x1="-4" y1="12.5" x2="10.5" y2="12.5" stroke-width="2" />
+    </g>
+
+    <!-- 4. Database Icon (Classic Textbook Sliced Cylinder) -->
+    <g id="icon-database" fill="#ffffff" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M -15 -12 L -15 12 C -15 15 -8.3 17.5 0 17.5 C 8.3 17.5 15 15 15 12 L 15 -12 Z" stroke-width="2.2" />
+      <ellipse cx="0" cy="-12" rx="15" ry="4.8" stroke-width="2.2" />
+      <path d="M -15 -4 C -15 -1 -8.3 1.5 0 1.5 C 8.3 1.5 15 -1 15 -4" fill="none" stroke-width="2" />
+      <path d="M -15 4 C -15 7 -8.3 9.5 0 9.5 C 8.3 9.5 15 7 15 4" fill="none" stroke-width="2" />
+    </g>
+
+    <!-- 5. Object Storage Icon (Classic Textbook Isometric Cube) -->
+    <g id="icon-storage" fill="#ffffff" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" stroke-width="2.2" />
+      <polyline points="-14,-8 0,0 14,-8" fill="none" stroke-width="2" />
+      <line x1="0" y1="0" x2="0" y2="16" stroke-width="2" />
+    </g>
+
+    <!-- 6. AI / Compute Service Icon (Classic Textbook Processor Chip) -->
+    <g id="icon-ai" fill="#ffffff" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="-6" y1="-17" x2="-6" y2="-12" stroke-width="2" />
+      <line x1="0" y1="-17" x2="0" y2="-12" stroke-width="2" />
+      <line x1="6" y1="-17" x2="6" y2="-12" stroke-width="2" />
+      <line x1="-6" y1="12" x2="-6" y2="17" stroke-width="2" />
+      <line x1="0" y1="12" x2="0" y2="17" stroke-width="2" />
+      <line x1="6" y1="12" x2="6" y2="17" stroke-width="2" />
+      <line x1="-17" y1="-6" x2="-12" y2="-6" stroke-width="2" />
+      <line x1="-17" y1="0" x2="-12" y2="0" stroke-width="2" />
+      <line x1="-17" y1="6" x2="-12" y2="6" stroke-width="2" />
+      <line x1="12" y1="-6" x2="17" y2="-6" stroke-width="2" />
+      <line x1="12" y1="0" x2="17" y2="0" stroke-width="2" />
+      <line x1="12" y1="6" x2="17" y2="6" stroke-width="2" />
+      <rect x="-12" y="-12" width="24" height="24" rx="2" stroke-width="2.2" />
+      <rect x="-5.5" y="-5.5" width="11" height="11" stroke-width="1.6" />
+    </g>
+  </defs>
+
+  <!-- Pure white background -->
+  <rect x="0" y="0" width="640" height="408" fill="#ffffff" />
+
+  <!-- Deployment Boundary Line: 学校服务器 (bit.edu.cn) vs 网协服务器 (bitnp.net) -->
+  <line x1="20" y1="164" x2="620" y2="164" stroke="#444444" stroke-width="1.4" stroke-dasharray="6 4" />
+  <text x="24" y="153" font-size="12" font-weight="600" fill="#333333" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">学校服务器（bit.edu.cn）</text>
+  <text x="24" y="182" font-size="12" font-weight="600" fill="#333333" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">网协服务器（bitnp.net）</text>
+
+  <!-- Connectors -->
+  <g fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 旧版钉钉前端 — proxy -->
+    <line x1="415" y1="60" x2="415" y2="101" />
+    <!-- proxy — 后端 (crosses boundary line) -->
+    <path d="M 415 143 L 415 256 L 280 256 L 280 274" />
+    <!-- 管理前端 — 后端 -->
+    <path d="M 125 238 L 125 256 L 260 256 L 260 274" />
+    <!-- 后端 bottom bus -->
+    <line x1="270" y1="320" x2="270" y2="336" />
+    <line x1="46" y1="336" x2="432" y2="336" />
+    <line x1="46" y1="336" x2="46" y2="352" />
+    <line x1="186" y1="336" x2="186" y2="352" />
+    <line x1="296" y1="336" x2="296" y2="352" />
+    <line x1="432" y1="336" x2="432" y2="352" />
+  </g>
+
+  <!-- === Top Zone: 学校服务器 (bit.edu.cn) === -->
+
+  <!-- Node 1: 旧版钉钉前端 -->
+  <g transform="translate(415, 42)">
+    <use href="#icon-frontend" />
+    <text x="28" y="-2" font-size="14" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">旧版钉钉前端</text>
+    <text x="28" y="15" font-size="11.5" fill="#444444" font-family="monospace">clinic_wechat</text>
+  </g>
+
+  <!-- Node 2: 钉钉代理 (proxy) -->
+  <g transform="translate(415, 122)">
+    <use href="#icon-proxy" />
+    <text x="28" y="-2" font-size="14" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">钉钉代理 (proxy)</text>
+    <text x="28" y="15" font-size="11.5" fill="#444444" font-family="monospace">clinic_proxy_dingtalk</text>
+  </g>
+
+  <!-- === Bottom Zone: 网协服务器 (bitnp.net) === -->
+
+  <!-- Node 3: 管理前端 -->
+  <g transform="translate(125, 220)">
+    <use href="#icon-frontend" />
+    <text x="28" y="-2" font-size="14" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">管理前端</text>
+    <text x="28" y="15" font-size="11.5" fill="#444444" font-family="monospace">clinic_admin_frontend</text>
+  </g>
+
+  <!-- Node 4: 后端 clinic-backend -->
+  <g transform="translate(270, 297)">
+    <use href="#icon-backend" />
+    <text x="30" y="-2" font-size="15.5" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">后端</text>
+    <text x="30" y="16" font-size="12.5" font-weight="600" fill="#333333" font-family="monospace">clinic-backend</text>
+  </g>
+
+  <!-- Node 5: PostgreSQL -->
+  <g transform="translate(46, 374)">
+    <use href="#icon-database" />
+    <text x="24" y="5" font-size="13.5" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">PostgreSQL</text>
+  </g>
+
+  <!-- Node 6: Redis -->
+  <g transform="translate(186, 374)">
+    <use href="#icon-database" />
+    <text x="24" y="5" font-size="13.5" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">Redis</text>
+  </g>
+
+  <!-- Node 7: RustFS (S3) -->
+  <g transform="translate(296, 374)">
+    <use href="#icon-storage" />
+    <text x="24" y="-2" font-size="13.5" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">RustFS</text>
+    <text x="24" y="14" font-size="11" fill="#444444" font-family="monospace">S3 Storage</text>
+  </g>
+
+  <!-- Node 8: 外部 AI 贴标服务 -->
+  <g transform="translate(432, 374)">
+    <use href="#icon-ai" />
+    <text x="26" y="-2" font-size="13.5" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">AI 贴标服务</text>
+    <text x="26" y="14" font-size="11" fill="#444444" font-family="monospace">miss-raspberry-agent</text>
+  </g>
+</svg>
