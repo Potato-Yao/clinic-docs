@@ -112,4 +112,17 @@ AI自动工单Tagger是一个值得一提的功能。它的功能很简单：用
 
 这一阶段还有一个巨大的改动，是我删除了业务逻辑里所有Gorm代码，改为了Raw SQL。
 
-这是权衡利弊后的结果。ORM引入一定的抽象，目的是帮助开发者不直接编写SQL语句，简化开发流程、规避跨数据库适配。但是我们很难根据ORM代码直接看出对应的SQL语句。有时看似正确的ORM代码可能会被转化为低效SQL语句，而这种问题是难以排查的。因此，我删去了所有ORM，改为使用Raw SQL，保证了数据库交互的高效可控。
+这是权衡利弊的结果。ORM引入一定的抽象，目的是帮助开发者不直接编写SQL语句，简化开发流程、规避跨数据库适配。但是我们很难根据ORM代码直接看出对应的SQL语句。有时看似正确的ORM代码可能会被转化为低效SQL语句，而这种问题是难以排查的。因此，我删去了所有ORM，改为使用Raw SQL，保证了数据库交互的高效可控。
+
+\section{审计日志、动态配置和钉钉通知（11.18 -- 11.29）}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{images/arch_stage6_audit_config_dingtalk.pdf}
+  \caption{审计日志、动态配置与钉钉通知阶段系统架构（\texttt{v0.5.0}--\texttt{v0.5.12}）}
+  \label{fig:arch-stage6-audit-config-dingtalk}
+\end{figure}
+
+这一阶段对项目的改动极大，但是是由一个很基础的需求出发的。
+
+
