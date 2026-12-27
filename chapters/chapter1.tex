@@ -29,7 +29,7 @@
     \end{tabular}
 \end{table}
 
-本项目对数据库进行了大量优化，保证了极高的并发能力；针对网络开拓者协会协会服务器的真实结构，进行了特定优化，保证了服务的高可用性。
+本项目对数据库进行了大量优化，保证了极高的并发能力；针对网络开拓者协会服务器的真实结构，进行了特定优化，保证了服务的高可用性。
 
 \section{项目访问地址}
 
@@ -124,12 +124,12 @@ Deepseek v4.1 flash 1017到Deepseek v4.1 flash 1214的过程。
 
 \subsection{运行环境}
 
-体验版服务运行于我个人的实体服务器上。我的服务器借助Proxmox Virtual Environment实现纯虚拟化，运行体验版服务是一台LXC虚拟机，系统共享了PVE基座的\textrm{Debian GNU/Linux 13 (trixie)}，内核版本\textrm{7.0.14-32-pve}。虚拟机分配了2个vCPU（物理CPU为AMD R9 9950X）、4GB内存和20GB储存。
+体验版服务运行于我个人的实体服务器上。我的服务器借助Proxmox Virtual Environment实现纯虚拟化，运行体验版服务的是一个LXC容器，系统共享了PVE基座的\textrm{Debian GNU/Linux 13 (trixie)}，内核版本\textrm{7.0.14-32-pve}。容器分配了2个vCPU（物理CPU为AMD R9 9950X）、4GB内存和20GB储存。
 
 体验版服务使用的云服务仅有Deepseek官方API。
 
 \subsection{系统部署}
 
-本项目中每个服务都在其Github仓库有最新的Docker image，以及对应的示例Docker配置文件、示例\textrm{.env}文件和Docker compose文件。本地部署推荐使用Docker compose自动下载并运行所需容器。本项目仅需启动\textrm{clinic-demo-auth}、\textrm{clinic-backend}、\textrm{clinic\_admin\_frontend}和\textrm{clinic\_dingtalk\_frontend}即可完整体验，其它服务根据需求部署即可。
+本项目中每个服务都在其Github仓库有最新的Docker image，以及对应的示例Docker配置文件、示例\textrm{.env}文件和Docker compose文件。本地部署推荐使用Docker compose自动下载并运行所需容器。本项目仅需启动\textrm{clinic-demo-auth}、\textrm{clinic-backend}、\textrm{clinic\_admin\_frontend}和\textrm{clinic\_dingtalk\_frontend}以及后端依赖的储存数据库、redis、对象存储数据库即可完整体验，其它服务根据需求部署即可。
 
 体验版服务使用Quadlet和Rootless Podman管理容器，部署了全套服务。

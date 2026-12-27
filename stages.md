@@ -40,11 +40,12 @@ Ran check replica files, multimeter, and early tagger
   - 使用 Go + Gin + GORM（支持 PostgreSQL / SQLite），早期目录为经典的水平分层：`handlers/`、`models/`、`services/`、`cmd/`、`fake/`、`tests/`。
   - 逐一复刻了旧版的公告、服务日期、诊室、工单（Ticket/Record）、用户、CAS 认证与角色鉴权（含本地 Fake CAS 和数据库 Seed 脚本）。
   - 做了**旧版 API 适配层**（`1830361`、`80e52e8`，包括 `/wechat` 时区偏移兼容等），保证平滑替换旧后端。
-  - 在复刻之外补齐了新业务能力：**排班表**（`clinic_work_schedule` CRUD）、服务日容量缩减、跨午夜自动更新工单状态、提前接单释放当日名额等。
+  - 在复刻之外补齐了新业务能力：**排班表**（`clinic_work_schedule` CRUD）、服务日容量缩减、跨午夜自动更新工单状态等。
 - **容器化、PostgreSQL 适配与 CI（08-25 ~ 09-02）**：
   - 新增 `docker-compose.yml` 与北理工网协服务器专用 `docker-compose.prod.yml`（此时仅 `db` + `backend`），并配置了 GitHub Actions 自动构建发布 Docker 镜像（`48f733e`，后于 `5411090` 改为仅推送 Tag 时触发）。
   - 修复大量 PostgreSQL 兼容性问题（如 `"user"` 关键字加引号、公告字段转 `snake_case`、`PreferSimpleProtocol`）。
   - 员工模型将手机号替换为邮箱，增加 `clinic_staff` 版本号用于强制重新登录（`8872704`）。
+- **提前接单（09-04）**：在预约日期前接单时，释放原预约日的名额（`9f59cdb`）。
 - **初代 AI 自动贴标（09-13 ~ 09-19）**：
   - 引入工单标签（`record_tag`）及内置标签目录 SQL。
   - 此时 AI 贴标采用**外部 HTTP Tagger 服务**模式（`handlers/tagger_client.go` + `services/tagger_service.go`），后端启动时检查连通性并通过 HTTP 调用外部服务。
@@ -56,14 +57,14 @@ Ran check replica files, multimeter, and early tagger
 - **`v0.0.1-alpha`（09-24）**：引入 **Redis**，实现按分组（per-group）的数据变更计数器（sync counter），供前端轻量轮询感知数据变化。
 - **`v0.0.1-rc1` / `v0.0.2`（09-24）**：将 Redis 封装为自包含服务；实现**工单操作快照与撤回（Action Snapshot & Revert）**，基于 Redis 滑动窗口（`RECORD_ACTION_WINDOW`）支持一定时间内的操作撤销。
 - **`v0.0.3` ~ `v0.0.4`（10-12 ~ 10-13）**：新增非冲突工单检查器（保护诊室修改接口），优化管理端记录查询与 `ErrRecordNotFound` 日志静默。
-- **`v0.0.5`（10-19）**：引入**液金笔记本（Liquid Metal）风险识别**能力（针对天选等液金散热机型，拆机清理存在短路风险）。基于通用 Tagger 服务，在工单插入时自动异步检测，将疑似机型标记为 `liquid_metal_to_verify`，并在管理端展示状态。
+- **`v0.0.5`（10-19）**：引入**液金笔记本（Liquid Metal）风险识别**能力（针对使用液金散热的机型，拆机清理存在短路风险）。基于通用 Tagger 服务，在工单插入时自动异步检测，将疑似机型标记为 `liquid_metal_to_verify`，并在管理端展示状态。
 
 ---
 
 ### 阶段 3：`v0.1.0` ~ `v0.1.6` —— 模块化大重构与 S3 对象存储（2026-10-19 ~ 2026-10-29）
 
 - **`v0.1.0`（10-19）**：**里程碑式重构**（`d82d9a4`: *"reorganize the backend by module, really great change"*）。
-  - 彻底告别水平分层（`handlers/models/services`），转为**按业务领域垂直切分的 `internal/` 模块化单体**：`agent`、`announcement`、`app`、`auth`、`calendar`、`changes`、`database`、`httpx`、`legacy`、`record`、`room`、`scheduling`、`staff`、`tagging`、`testutil`。
+  - 彻底告别水平分层（`handlers/models/services`），转为**按业务领域垂直切分的 `internal/` 模块化单体**：`announcement`、`app`、`auth`、`calendar`、`changes`、`database`、`httpx`、`legacy`、`record`、`room`、`scheduling`、`staff`、`tagging`、`testutil`。
   - 同时新增 sync 轮询间隔接口。
 - **`v0.1.1` ~ `v0.1.3`（10-20 ~ 10-22）**：公告新增 `enabled` 开关；新增本地一键开发脚本 `dev.sh`；取消硬编码液金标签；支持按 `realname` 查询工单；统一测试目录与 `API.md` 文档规范。
 - **`v0.1.4`（10-26）**：引入 **RustFS**（S3 兼容对象存储）和 `aws-sdk-go-v2`，新增 `internal/storage`，实现基础 S3 操作与 **Presigned GET/PUT 预签名 URL**，启动时强校验 S3 可用性。
@@ -80,18 +81,20 @@ Ran check replica files, multimeter, and early tagger
   - 在 `clinic-backend` 内部新建 `internal/message`（消息队列、发送间隔控制 gap、Sender 接口、NapCat 实现），并在 `docker-compose.yml` 中直接编排 `napcat`。
 - **`v0.2.2`（11-05）**：**消息层迅速服务化拆分为独立仓库 [message-gateway](file:///home/potato/Projects/clinic/message-gateway)**。
   - 对比 `message-gateway` 的 git log 可见，它在 11-05 同步立项，迅速迭代出 `v0.0.1`（Fake NapCat）→ `v0.0.2`（WebSocket Hub + 观察队列）→ `v0.0.3`（消息状态可查询）→ `v0.0.4`（多账号支持）→ `v0.0.5`（OneBot 账号模型、反向代理与 `client_token` 鉴权）→ `v0.0.6`（账号级排队发送，移除旧接口）→ `v0.0.7`（上游事件流）。
-  - `clinic-backend` 从直连 NapCat 改为通过 `message-gateway` 发消息，本地开发也集成 Fake NapCat。
-  - 同步在 `docker-compose.prod.yml` 中加入独立的 [clinic-health-monitor](file:///home/potato/Projects/clinic/clinic-health-monitor)（监听后端 `/healthz` 和管理端前端 `/`，异常时经由 `message-gateway` 告警）。
-- **`v0.2.3`（11-10）**：引入**多校区模型（Campus）**（为 `room` 增加 `campus` 外键和 `type`），并为员工增加 QQ 号字段。
+  - `clinic-backend` 从直连 NapCat 改为通过 `message-gateway` 发消息。
+- **`v0.2.3`（11-10）**：为员工增加 QQ 号字段。
+  - 本地开发集成 Fake NapCat（`082d098`）。
+  - 在 `docker-compose.prod.yml` 中加入独立的 [clinic-health-monitor](file:///home/potato/Projects/clinic/clinic-health-monitor)（监听后端 `/healthz` 和管理端前端 `/`，异常时经由 `message-gateway` 告警）。
 - **`v0.2.4`（11-12 ~ 11-14）**：基于 `message-gateway` 落地**持久化服务日提醒系统（Service Date Reminders）**——包含提醒配置、时间窗口发现、持久化任务表、租约恢复（lease recovery）、重试与积压处理。
 
 ---
 
-### 阶段 5：`v0.3.0` ~ `v0.4.0` —— 多校区策略完善与全面“去 GORM 化”（2026-11-14 ~ 2026-11-18）
+### 阶段 5：`v0.3.0` ~ `v0.4.0` —— 多校区模型与策略、业务查询迁移至原生 SQL（2026-11-14 ~ 2026-11-18）
 
-- **`v0.3.0` ~ `v0.3.3`（11-14 ~ 11-18）**：
-  - 合并 `dev-campus`，上线面向客户端的校区/诊室列表 API、校区级诊室分配策略（Room Selection Policies）、管理端按校区筛选工单、移除旧的自动选室类型，以及已到场工单跨午夜自动完成逻辑。
-- **`v0.4.0`（11-14 ~ 11-18，合并 `dev-sql`）**：**数据访问层大换血（去 GORM 化）**。
+- **`v0.3.0`（11-14）**：合并 `dev-campus`，引入多校区模型（Campus），为 `room` 增加 `campus` 外键和 `type` 字段。
+- **`v0.3.1` ~ `v0.3.3`（11-16 ~ 11-18）**：
+  - 上线面向客户端的校区/诊室列表 API、校区级诊室分配策略（Room Selection Policies）、管理端按校区筛选工单、移除旧的自动选室类型，以及已到场工单跨午夜自动完成逻辑。
+- **`v0.4.0`（11-14 ~ 11-18，合并 `dev-sql`）**：**业务查询改用原生 SQL**，数据库初始化和迁移仍使用 GORM。
   - 将 `announcement`、`auth session`、`room`、`staff`、`scheduling`、`tagging`、`record` 等全部核心服务的 ORM 逻辑逐一替换为**原生 SQL**（`3c6087c` ~ `34c98c4`）。
   - 同步做了批量预约计数查询以消除 N+1、修复旧库可空字段扫描、修复并发工单操作与撤回的竞态条件、修复定时清理误覆盖完成时间等问题。
 
@@ -101,13 +104,15 @@ Ran check replica files, multimeter, and early tagger
 
 这一阶段功能密度极高，系统从“业务可用”走向“可运营、可审计、可热配”：
 
-- **`v0.5.0`（11-18 ~ 11-19）**：
-  - **权限体系升级**：引入基于 **Realm 的 Superadmin 鉴权**，并在 CAS 登录时映射 `clinic maintainer` 超管角色；测试代码统一整理至 `tests/`。
-  - **钉钉消息中心集成**：新增 `internal/notification` 客户端及本地 Fake 钉钉消息中心，支持工单预约/转交验证后的钉钉通知与班前提醒 Worker（可开关、可配模板）。
+- **`v0.5.0`（11-18）**：引入基于 Realm 的 Superadmin 鉴权，将测试代码统一整理至 `tests/`。
+- **`v0.5.0-rc1`（11-18）**：在 CAS 登录时应用 Realm 角色映射。
+- **`v0.5.0-rc2`（11-19）**：将 `clinic maintainer` 映射为超管角色。
 - **`v0.5.1` ~ `v0.5.3`（11-20 ~ 11-22）**：
   - **数据库动态配置中心（`internal/config`）**：将大量原本写死在环境变量中的运行时配置迁移到数据库配置表，支持配置分组/元数据展示、只写敏感项（如 Tagger API Key）、作用域权限（Tagger/Gateway 仅超管可见）、运行时快照热生效（Tagger Worker 动态扩缩容、轮询间隔、员工版本号、消息网关与提醒配置），以及配置变更 sync 计数器。
   - `v0.5.2` 将 sync 端点设为公开；`v0.5.3` 为本地 Fake CAS 增加多角色账号切换。
-- **`v0.5.4`（11-22）**：钉钉通知支持接单时选定确认诊室、诊室变更时发送转交消息、接收人覆盖（用于测试/调试）以及钉钉配置项全面接入动态配置中心。
+- **`v0.5.4`（11-22）**：
+  - **钉钉消息中心集成**：新增 `internal/notification` 客户端及本地 Fake 钉钉消息中心，支持工单预约/转交验证后的钉钉通知与班前提醒 Worker（可开关、可配模板）。
+  - 钉钉通知支持接单时选定确认诊室、诊室变更时发送转交消息、接收人覆盖（用于测试/调试）以及钉钉配置项全面接入动态配置中心。
 - **`v0.5.5` ~ `v0.5.6`（11-22 ~ 11-23）**：
   - **Append-only 审计日志（`internal/journal`）**：新增只追加日志存储与管理端查询 API，完整记录工单操作与撤回、配置修改（含密钥脱敏）、提醒与即时通知的投递生命周期及钉钉消息 ID，并接入 journal sync counter。
   - `v0.5.6` 将 Redis 状态从 `/healthz` 移除（避免 Redis 抖动导致整个后端被误判不健康）。
@@ -143,4 +148,4 @@ Ran check replica files, multimeter, and early tagger
 2. **[message-gateway](file:///home/potato/Projects/clinic/message-gateway)（独立 QQ/OneBot 消息网关）**：从 `clinic-backend` `v0.2.1` 的内嵌 NapCat 客户端独立拆分（`v0.2.2`），专门负责多账号管理、OneBot 反向代理、发送限流排队、WebSocket 事件流与消息状态追踪，让 `clinic-backend` 和 `clinic-health-monitor` 都能复用同一套可靠消息通道。
 3. **[clinic-health-monitor](file:///home/potato/Projects/clinic/clinic-health-monitor)（独立健康监控）**：在 `v0.2.2` 之后加入生产编排，独立监控后端 `/healthz` 与管理端前端，通过 `message-gateway` 告警，避免“被监控者宕机后无法自报故障”。
 4. **[multimeter](file:///home/potato/Projects/clinic/multimeter)（Rust 压测/测试工具）**：在 `v0.5.7`~`v0.5.12` 由后端托管其可执行文件及 `dxcompiler.dll` 的校验与签名下载。
-5. **[clinic_proxy_dingtalk](file:///home/potato/Projects/clinic/clinic_proxy_dingtalk)**：早期 i北理钉钉代理服务；在 `v0.5.0`~`v0.6.3` 中，`clinic-backend` 进一步直接集成了钉钉消息中心与 Outbox 投递机制，补全了面向用户的多端触达闭环。
+5. **[clinic_proxy_dingtalk](file:///home/potato/Projects/clinic/clinic_proxy_dingtalk)**：早期 i北理钉钉代理服务；在 `v0.5.4`~`v0.6.3` 中，`clinic-backend` 进一步直接集成了钉钉消息中心与 Outbox 投递机制，补全了面向用户的多端触达闭环。
