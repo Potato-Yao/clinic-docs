@@ -88,6 +88,36 @@ Tagger Agent本身非常简单，是完全依赖Prompt实现的。它的系统�
 
 \subsection{并发安全的操作回退机制}\label{subsec:revert}
 
-\subsection{双端消息提醒和重试机制}\label{subsec:notification}
+\subsection{高可用消息网关}\label{subsec:gateway}
+
+诊所后台需要借助QQ提醒部长审批工单、提醒部员按时值班等。我们可以借助一个QQ消息网关来实现消息的收发功能，但是还需要考虑一些真实的工程问题。第一，用于发送消息的QQ账号可能与消息的接收方不是好友，无法直接发送消息；第二，假如程序短时间内发送了大量消息，明显超出人类的行为能力，可能会导致发送消息的QQ账号被风控；第三，QQ消息网关可能报错；第四，发送消息本身需要时间，如果只是让程序简单调用QQ消息网关可能导致阻塞。
+
+因此我进行了若干设计来解决这些问题。为了便于其它服务复用，我将其拆分为一个独立项目，也就是message-gateway。
+
+关于问题一，我注意到Onebot协议了提供了发起临时会话的功能，前提是消息发送方和接收方都处在同一个允许发起临时会话的群聊中。因此消息网关会维护一个索引，以QQ号为key，与此QQ号的共同群聊的群号列表为value。这样，当网关发现与消息接收方不是好友时，就会遍历群聊尝试通过临时会话发送，这个遍历过程是同步的。
+
+消息本身，是由一个非阻塞异步进队、单线程出队执行的固定长度的队列维护的，出入队都有一个互斥锁保证线程安全。这样自然就解决了问题四。
+
+这个队列的唯一消费者会根据上一条消息的发送时间计算发送下一条消息的间隔时间。这个间隔时间有两种计算模式，参数都是可配置的。
+
+第一种是固定模式，计算公式是
+
+\begin{equation}
+    \text{interval} = \text{fixed\_interval} + random(\text{[0, jitter\_max)})
+\end{equation}
+
+其中$\text{fixed\_interval}$的默认值是$3s$，$\text{jitter\_max}$的默认值是$1s$。
+
+第二种是拟人模式，计算公式是
+
+\begin{equation}
+    \text{interval} = \text{fixed\_interval} + \text{words\_count} \times \text{unit\_interval} + random(\text{[0, jitter\_max)})
+\end{equation}
+
+其中$\text{fixed\_interval}$的默认值是$1s$，$\text{unit\_interval}$的默认值是$50ms$，$\text{jitter\_max}$的默认值是$1s$，$\text{words\_count}$是消息的字数（UTF-8）。
+
+这样就解决了问题二。
+
+对于问题三，当对首消息发送失败时，网关会对错误码进行判断。对于网络问题等临时故障，消费者会在一定时间（默认$2s$）后重试，如果达到最大尝试次数（默认三次）就将消息出队并报告失败。对于其它非临时故障，消费者会直接将消息出队并报告。
 
 \section{AI使用情况说明}
