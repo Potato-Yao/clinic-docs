@@ -132,3 +132,14 @@ AI自动工单Tagger是一个值得一提的功能。它的功能很简单：用
 可是毕竟是在学校平台发消息，我们需要保证有完整的审计日志，以检查服务状态和发送消息的具体数据。因此我开发了日志系统，记录下后台的各个操作。
 
 另外我也将后台的可配置项从配置文件里拆出来，变成可动态加载的配置项。
+
+\section{高可用设计（11.19 -- 12.17）}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.82\textwidth]{images/arch_stage7_ha.pdf}
+  \caption{高可用设计阶段系统架构（\texttt{v0.6.0}--\texttt{v0.6.5} 及后续）}
+  \label{fig:arch-stage7-ha}
+\end{figure}
+
+这一阶段主要是根据服务运行的实际情况进行了若干高可用性的设计，主要更新是异构备份数据库和LLM Pool，分别在\ref{subsec:sync}和\ref{subsec:llm}介绍过了。
