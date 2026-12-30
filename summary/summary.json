@@ -1,0 +1,794 @@
+{
+  "generated_at": "2026-12-30T16:28:00+08:00",
+  "timezone": "Asia/Shanghai (UTC+8)",
+  "scope": {
+    "included_projects": [
+      "home:/home/potato/Projects/clinic",
+      "dev:/home/potato/Projects/clinic",
+      "dev:/home/potato/Projects/clinic30"
+    ],
+    "excluded_projects": [
+      "dev:/home/potato/Projects/clinic-docs",
+      "home:/home/potato/Projects/ClinicAssistant",
+      "home:/home/potato/Projects/clinic_eula_print"
+    ],
+    "excluded_sessions_count": 10
+  },
+  "grand_total": {
+    "turns": 15544,
+    "uncached_input": 76955158,
+    "cache_read": 2675681901,
+    "cache_write": 0,
+    "total_input": 2752637059,
+    "output": 13746042,
+    "reasoning": 7093097,
+    "total": 2766383101,
+    "non_cached": 90701200,
+    "cache_hit_rate": 97.2,
+    "cost": 14.575455,
+    "sessions": 348,
+    "active_sessions": 340,
+    "zero_token_sessions": 8,
+    "user_turns": 1371,
+    "active_days": 70,
+    "first_date": "2026-09-17",
+    "last_date": "2026-12-27"
+  },
+  "by_host_project": {
+    "dev/clinic": {
+      "turns": 156,
+      "uncached_input": 628734,
+      "cache_read": 7620890,
+      "cache_write": 0,
+      "total_input": 8249624,
+      "output": 102994,
+      "reasoning": 35094,
+      "total": 8352618,
+      "non_cached": 731728,
+      "cache_hit_rate": 92.38,
+      "cost": 0.0,
+      "sessions": 10
+    },
+    "dev/clinic30": {
+      "turns": 285,
+      "uncached_input": 4824138,
+      "cache_read": 22251778,
+      "cache_write": 0,
+      "total_input": 27075916,
+      "output": 314650,
+      "reasoning": 24884,
+      "total": 27390566,
+      "non_cached": 5138788,
+      "cache_hit_rate": 82.18,
+      "cost": 0.0,
+      "sessions": 13
+    },
+    "home/clinic": {
+      "turns": 15103,
+      "uncached_input": 71502286,
+      "cache_read": 2645809233,
+      "cache_write": 0,
+      "total_input": 2717311519,
+      "output": 13328398,
+      "reasoning": 7033119,
+      "total": 2730639917,
+      "non_cached": 84830684,
+      "cache_hit_rate": 97.37,
+      "cost": 14.575455,
+      "sessions": 325
+    }
+  },
+  "by_harness": {
+    "codex": {
+      "turns": 7162,
+      "uncached_input": 57303883,
+      "cache_read": 1273516922,
+      "cache_write": 0,
+      "total_input": 1330820805,
+      "output": 5751131,
+      "reasoning": 2315098,
+      "total": 1336571936,
+      "non_cached": 63055014,
+      "cache_hit_rate": 95.69,
+      "cost": 0.0,
+      "sessions": 196,
+      "active_days": 31,
+      "first_date": "2026-10-13",
+      "last_date": "2026-12-01",
+      "user_turns": 651
+    },
+    "opencode": {
+      "turns": 6151,
+      "uncached_input": 7212656,
+      "cache_read": 1175772192,
+      "cache_write": 0,
+      "total_input": 1182984848,
+      "output": 5907354,
+      "reasoning": 3870141,
+      "total": 1188892202,
+      "non_cached": 13120010,
+      "cache_hit_rate": 99.39,
+      "cost": 8.177757,
+      "sessions": 91,
+      "active_days": 38,
+      "first_date": "2026-09-17",
+      "last_date": "2026-11-26",
+      "user_turns": 477
+    },
+    "pi": {
+      "turns": 1709,
+      "uncached_input": 6137270,
+      "cache_read": 187170816,
+      "cache_write": 0,
+      "total_input": 193308086,
+      "output": 1506743,
+      "reasoning": 907858,
+      "total": 194814829,
+      "non_cached": 7644013,
+      "cache_hit_rate": 96.83,
+      "cost": 6.397697,
+      "sessions": 42,
+      "active_days": 15,
+      "first_date": "2026-10-12",
+      "last_date": "2026-12-23",
+      "user_turns": 146
+    },
+    "agy": {
+      "turns": 522,
+      "uncached_input": 6301349,
+      "cache_read": 39221971,
+      "cache_write": 0,
+      "total_input": 45523320,
+      "output": 580814,
+      "reasoning": 0,
+      "total": 46104134,
+      "non_cached": 6882163,
+      "cache_hit_rate": 86.16,
+      "cost": 0.0,
+      "sessions": 19,
+      "active_days": 13,
+      "first_date": "2026-12-01",
+      "last_date": "2026-12-27",
+      "user_turns": 97
+    }
+  },
+  "by_model": {
+    "deepseek-flash": {
+      "turns": 10326,
+      "uncached_input": 15877579,
+      "cache_read": 1973285630,
+      "cache_write": 0,
+      "total_input": 1989163209,
+      "output": 10050459,
+      "reasoning": 5738792,
+      "total": 1999213668,
+      "non_cached": 25928038,
+      "cache_hit_rate": 99.2,
+      "cost": 8.297804,
+      "family": "DeepSeek",
+      "harnesses": [
+        "codex",
+        "opencode",
+        "pi"
+      ],
+      "providers": [
+        "deepseek",
+        "tryst"
+      ],
+      "first_date": "2026-09-17",
+      "last_date": "2026-12-23"
+    },
+    "deepseek-v4.1-flash": {
+      "turns": 2493,
+      "uncached_input": 47038729,
+      "cache_read": 442410112,
+      "cache_write": 0,
+      "total_input": 489448841,
+      "output": 2192090,
+      "reasoning": 1114585,
+      "total": 491640931,
+      "non_cached": 49230819,
+      "cache_hit_rate": 90.39,
+      "cost": 1.838637,
+      "family": "DeepSeek",
+      "harnesses": [
+        "codex",
+        "opencode",
+        "pi"
+      ],
+      "providers": [
+        "opencode-go",
+        "tryst"
+      ],
+      "first_date": "2026-11-22",
+      "last_date": "2026-12-18"
+    },
+    "gpt-6.1-terra": {
+      "turns": 1104,
+      "uncached_input": 2329056,
+      "cache_read": 134011392,
+      "cache_write": 0,
+      "total_input": 136340448,
+      "output": 292691,
+      "reasoning": 54014,
+      "total": 136633139,
+      "non_cached": 2621747,
+      "cache_hit_rate": 98.29,
+      "cost": 0.0,
+      "family": "OpenAI (GPT / Codex)",
+      "harnesses": [
+        "codex"
+      ],
+      "providers": [
+        "openai"
+      ],
+      "first_date": "2026-11-11",
+      "last_date": "2026-11-21"
+    },
+    "gpt-6.1-sol": {
+      "turns": 400,
+      "uncached_input": 1271263,
+      "cache_read": 41308416,
+      "cache_write": 0,
+      "total_input": 42579679,
+      "output": 247460,
+      "reasoning": 81206,
+      "total": 42827139,
+      "non_cached": 1518723,
+      "cache_hit_rate": 97.01,
+      "cost": 0.0,
+      "family": "OpenAI (GPT / Codex)",
+      "harnesses": [
+        "codex"
+      ],
+      "providers": [
+        "openai"
+      ],
+      "first_date": "2026-11-11",
+      "last_date": "2026-12-01"
+    },
+    "gpt-6-astra": {
+      "turns": 347,
+      "uncached_input": 1622320,
+      "cache_read": 21554048,
+      "cache_write": 0,
+      "total_input": 23176368,
+      "output": 143019,
+      "reasoning": 15887,
+      "total": 23319387,
+      "non_cached": 1765339,
+      "cache_hit_rate": 93.0,
+      "cost": 0.0,
+      "family": "OpenAI (GPT / Codex)",
+      "harnesses": [
+        "codex"
+      ],
+      "providers": [
+        "openai"
+      ],
+      "first_date": "2026-10-13",
+      "last_date": "2026-11-30"
+    },
+    "gemini-4-neon-medium": {
+      "turns": 164,
+      "uncached_input": 1431332,
+      "cache_read": 11843126,
+      "cache_write": 0,
+      "total_input": 13274458,
+      "output": 177799,
+      "reasoning": 0,
+      "total": 13452257,
+      "non_cached": 1609131,
+      "cache_hit_rate": 89.22,
+      "cost": 0.0,
+      "family": "Google Gemini",
+      "harnesses": [
+        "agy"
+      ],
+      "providers": [
+        "google"
+      ],
+      "first_date": "2026-12-09",
+      "last_date": "2026-12-27"
+    },
+    "gemini-helium-high": {
+      "turns": 72,
+      "uncached_input": 2982899,
+      "cache_read": 8303946,
+      "cache_write": 0,
+      "total_input": 11286845,
+      "output": 79859,
+      "reasoning": 0,
+      "total": 11366704,
+      "non_cached": 3062758,
+      "cache_hit_rate": 73.57,
+      "cost": 0.0,
+      "family": "Google Gemini",
+      "harnesses": [
+        "agy"
+      ],
+      "providers": [
+        "google"
+      ],
+      "first_date": "2026-12-21",
+      "last_date": "2026-12-27"
+    },
+    "gemini-4-argon": {
+      "turns": 102,
+      "uncached_input": 1513864,
+      "cache_read": 8983179,
+      "cache_write": 0,
+      "total_input": 10497043,
+      "output": 110562,
+      "reasoning": 28499,
+      "total": 10607605,
+      "non_cached": 1624426,
+      "cache_hit_rate": 85.58,
+      "cost": 4.268054,
+      "family": "Google Gemini",
+      "harnesses": [
+        "codex",
+        "pi"
+      ],
+      "providers": [
+        "opencode-go"
+      ],
+      "first_date": "2026-11-26",
+      "last_date": "2026-12-02"
+    },
+    "gemini-4-hydrogen-medium": {
+      "turns": 128,
+      "uncached_input": 852830,
+      "cache_read": 8506831,
+      "cache_write": 0,
+      "total_input": 9359661,
+      "output": 102626,
+      "reasoning": 0,
+      "total": 9462287,
+      "non_cached": 955456,
+      "cache_hit_rate": 90.89,
+      "cost": 0.0,
+      "family": "Google Gemini",
+      "harnesses": [
+        "agy"
+      ],
+      "providers": [
+        "google"
+      ],
+      "first_date": "2026-12-01",
+      "last_date": "2026-12-01"
+    },
+    "gemini-4-carbon-medium": {
+      "turns": 113,
+      "uncached_input": 599035,
+      "cache_read": 8231685,
+      "cache_write": 0,
+      "total_input": 8830720,
+      "output": 163214,
+      "reasoning": 0,
+      "total": 8993934,
+      "non_cached": 762249,
+      "cache_hit_rate": 93.22,
+      "cost": 0.0,
+      "family": "Google Gemini",
+      "harnesses": [
+        "agy"
+      ],
+      "providers": [
+        "google"
+      ],
+      "first_date": "2026-12-02",
+      "last_date": "2026-12-03"
+    },
+    "gpt-6.3-astra": {
+      "turns": 81,
+      "uncached_input": 298046,
+      "cache_read": 5062641,
+      "cache_write": 0,
+      "total_input": 5360687,
+      "output": 29434,
+      "reasoning": 2470,
+      "total": 5390121,
+      "non_cached": 327480,
+      "cache_hit_rate": 94.44,
+      "cost": 0.0,
+      "family": "OpenAI (GPT / Codex)",
+      "harnesses": [
+        "pi"
+      ],
+      "providers": [
+        "tryst"
+      ],
+      "first_date": "2026-12-18",
+      "last_date": "2026-12-19"
+    },
+    "glm-5.3-flash": {
+      "turns": 46,
+      "uncached_input": 276505,
+      "cache_read": 3388480,
+      "cache_write": 0,
+      "total_input": 3664985,
+      "output": 51357,
+      "reasoning": 33428,
+      "total": 3716342,
+      "non_cached": 327862,
+      "cache_hit_rate": 92.46,
+      "cost": 0.170959,
+      "family": "Zhipu GLM",
+      "harnesses": [
+        "opencode"
+      ],
+      "providers": [
+        "zhipuai"
+      ],
+      "first_date": "2026-11-07",
+      "last_date": "2026-11-08"
+    },
+    "deepseek-v4-flash": {
+      "turns": 32,
+      "uncached_input": 121108,
+      "cache_read": 3549440,
+      "cache_write": 0,
+      "total_input": 3670548,
+      "output": 39091,
+      "reasoning": 20667,
+      "total": 3709639,
+      "non_cached": 160199,
+      "cache_hit_rate": 96.7,
+      "cost": 0.0,
+      "family": "DeepSeek",
+      "harnesses": [
+        "codex"
+      ],
+      "providers": [
+        "deepseek"
+      ],
+      "first_date": "2026-11-12",
+      "last_date": "2026-11-12"
+    },
+    "codex-auto-review": {
+      "turns": 85,
+      "uncached_input": 296239,
+      "cache_read": 2869632,
+      "cache_write": 0,
+      "total_input": 3165871,
+      "output": 7740,
+      "reasoning": 2928,
+      "total": 3173611,
+      "non_cached": 303979,
+      "cache_hit_rate": 90.64,
+      "cost": 0.0,
+      "family": "OpenAI (GPT / Codex)",
+      "harnesses": [
+        "codex"
+      ],
+      "providers": [
+        "openai"
+      ],
+      "first_date": "2026-10-21",
+      "last_date": "2026-11-26"
+    },
+    "gemini-4-hydrogen-high": {
+      "turns": 21,
+      "uncached_input": 278167,
+      "cache_read": 1562534,
+      "cache_write": 0,
+      "total_input": 1840701,
+      "output": 33582,
+      "reasoning": 0,
+      "total": 1874283,
+      "non_cached": 311749,
+      "cache_hit_rate": 84.89,
+      "cost": 0.0,
+      "family": "Google Gemini",
+      "harnesses": [
+        "agy"
+      ],
+      "providers": [
+        "google"
+      ],
+      "first_date": "2026-12-21",
+      "last_date": "2026-12-21"
+    },
+    "gemini-helium-medium": {
+      "turns": 16,
+      "uncached_input": 78270,
+      "cache_read": 500784,
+      "cache_write": 0,
+      "total_input": 579054,
+      "output": 8516,
+      "reasoning": 0,
+      "total": 587570,
+      "non_cached": 86786,
+      "cache_hit_rate": 86.48,
+      "cost": 0.0,
+      "family": "Google Gemini",
+      "harnesses": [
+        "agy"
+      ],
+      "providers": [
+        "google"
+      ],
+      "first_date": "2026-12-24",
+      "last_date": "2026-12-24"
+    },
+    "gemini-4-neon-high": {
+      "turns": 8,
+      "uncached_input": 78816,
+      "cache_read": 273065,
+      "cache_write": 0,
+      "total_input": 351881,
+      "output": 15218,
+      "reasoning": 0,
+      "total": 367099,
+      "non_cached": 94034,
+      "cache_hit_rate": 77.6,
+      "cost": 0.0,
+      "family": "Google Gemini",
+      "harnesses": [
+        "agy"
+      ],
+      "providers": [
+        "google"
+      ],
+      "first_date": "2026-12-18",
+      "last_date": "2026-12-19"
+    },
+    "qwen3.8-flash-next": {
+      "turns": 6,
+      "uncached_input": 9100,
+      "cache_read": 36960,
+      "cache_write": 0,
+      "total_input": 46060,
+      "output": 1325,
+      "reasoning": 621,
+      "total": 47385,
+      "non_cached": 10425,
+      "cache_hit_rate": 80.24,
+      "cost": 0.0,
+      "family": "Qwen",
+      "harnesses": [
+        "opencode"
+      ],
+      "providers": [
+        "newapi"
+      ],
+      "first_date": "2026-11-03",
+      "last_date": "2026-11-03"
+    }
+  },
+  "by_family": {
+    "DeepSeek": {
+      "turns": 12851,
+      "uncached_input": 63037416,
+      "cache_read": 2419245182,
+      "cache_write": 0,
+      "total_input": 2482282598,
+      "output": 12281640,
+      "reasoning": 6874044,
+      "total": 2494564238,
+      "non_cached": 75319056,
+      "cache_hit_rate": 97.46,
+      "cost": 10.136441
+    },
+    "OpenAI (GPT / Codex)": {
+      "turns": 2017,
+      "uncached_input": 5816924,
+      "cache_read": 204806129,
+      "cache_write": 0,
+      "total_input": 210623053,
+      "output": 720344,
+      "reasoning": 156505,
+      "total": 211343397,
+      "non_cached": 6537268,
+      "cache_hit_rate": 97.24,
+      "cost": 0.0
+    },
+    "Google Gemini": {
+      "turns": 624,
+      "uncached_input": 7815213,
+      "cache_read": 48205150,
+      "cache_write": 0,
+      "total_input": 56020363,
+      "output": 691376,
+      "reasoning": 28499,
+      "total": 56711739,
+      "non_cached": 8506589,
+      "cache_hit_rate": 86.05,
+      "cost": 4.268054
+    },
+    "Zhipu GLM": {
+      "turns": 46,
+      "uncached_input": 276505,
+      "cache_read": 3388480,
+      "cache_write": 0,
+      "total_input": 3664985,
+      "output": 51357,
+      "reasoning": 33428,
+      "total": 3716342,
+      "non_cached": 327862,
+      "cache_hit_rate": 92.46,
+      "cost": 0.170959
+    },
+    "Qwen": {
+      "turns": 6,
+      "uncached_input": 9100,
+      "cache_read": 36960,
+      "cache_write": 0,
+      "total_input": 46060,
+      "output": 1325,
+      "reasoning": 621,
+      "total": 47385,
+      "non_cached": 10425,
+      "cache_hit_rate": 80.24,
+      "cost": 0.0
+    }
+  },
+  "by_month": {
+    "2026-09": {
+      "turns": 642,
+      "uncached_input": 913823,
+      "cache_read": 50580352,
+      "cache_write": 0,
+      "total_input": 51494175,
+      "output": 429369,
+      "reasoning": 219017,
+      "total": 51923544,
+      "non_cached": 1343192,
+      "cache_hit_rate": 98.23,
+      "cost": 0.546436,
+      "active_days": 6
+    },
+    "2026-10": {
+      "turns": 3173,
+      "uncached_input": 4814575,
+      "cache_read": 568096640,
+      "cache_write": 0,
+      "total_input": 572911215,
+      "output": 2664850,
+      "reasoning": 1675593,
+      "total": 575576065,
+      "non_cached": 7479425,
+      "cache_hit_rate": 99.16,
+      "cost": 3.805936,
+      "active_days": 20
+    },
+    "2026-11": {
+      "turns": 10405,
+      "uncached_input": 62199807,
+      "cache_read": 1956035499,
+      "cache_write": 0,
+      "total_input": 2018235306,
+      "output": 9361632,
+      "reasoning": 4786313,
+      "total": 2027596938,
+      "non_cached": 71561439,
+      "cache_hit_rate": 96.92,
+      "cost": 6.760633,
+      "active_days": 29
+    },
+    "2026-12": {
+      "turns": 1324,
+      "uncached_input": 9026953,
+      "cache_read": 100969410,
+      "cache_write": 0,
+      "total_input": 109996363,
+      "output": 1290191,
+      "reasoning": 412174,
+      "total": 111286554,
+      "non_cached": 10317144,
+      "cache_hit_rate": 91.79,
+      "cost": 3.462449,
+      "active_days": 15
+    }
+  },
+  "excluded_sessions": [
+    {
+      "host": "home",
+      "project": "clinic",
+      "harness": "pi",
+      "session_id": "01a23b94-2d64-7191-ba69-bdc8f5857e56",
+      "date": "2026-12-03..2026-12-30",
+      "title": "check how many opencode session happened under `clinic`",
+      "reason": "Harness 用量统计元会话（撰写/更新 HARNESS_USAGE.md）",
+      "total": 8190767
+    },
+    {
+      "host": "home",
+      "project": "clinic",
+      "harness": "agy",
+      "session_id": "14da1180-3c36-442b-b280-778af61a028d",
+      "date": "2026-12-30..2026-12-30",
+      "title": "Harness Usage And Agy Data",
+      "reason": "Harness 用量统计元会话（Harness Usage And Agy Data）",
+      "total": 1890745
+    },
+    {
+      "host": "home",
+      "project": "clinic",
+      "harness": "agy",
+      "session_id": "a744e37a-30c8-491d-b880-7a25d1fd755a",
+      "date": "2026-11-30..2026-11-30",
+      "title": "Casual Greeting",
+      "reason": "非项目开发会话（个人简历撰写）",
+      "total": 5833898
+    },
+    {
+      "host": "home",
+      "project": "clinic",
+      "harness": "agy",
+      "session_id": "b6805c4f-59cc-409f-abaa-a46c6d63019d",
+      "date": "2026-12-03..2026-12-03",
+      "title": "",
+      "reason": "非项目开发会话（笔记本 KDE 屏幕亮度故障排查）",
+      "total": 59480
+    },
+    {
+      "host": "dev",
+      "project": "clinic",
+      "harness": "codex",
+      "session_id": "01a2c2d6-8398-7150-adbf-41bd90eb3d98",
+      "date": "2026-12-30",
+      "title": "`HARNESS_USAGE.md` is the document about harness usage for clinic project developing on the other de",
+      "reason": "Harness 用量统计元会话（更新/翻译 HARNESS_USAGE.md）",
+      "total": 222692
+    },
+    {
+      "host": "dev",
+      "project": "clinic",
+      "harness": "codex",
+      "session_id": "01a2c5e8-030b-7653-82c8-2f9556b24bbf",
+      "date": "2026-12-30",
+      "title": "把HARNESS_USAGE变成汉语，对于token，追加上换算成M的数值",
+      "reason": "Harness 用量统计元会话（更新/翻译 HARNESS_USAGE.md）",
+      "total": 464841
+    },
+    {
+      "host": "dev",
+      "project": "clinic",
+      "harness": "agy",
+      "session_id": "3c01f94f-7114-4f93-bc80-a018d86d857a",
+      "date": "2026-12-30..2026-12-30",
+      "title": "Update HARNESS_USAGE.md device data",
+      "reason": "Harness 用量统计元会话（Update HARNESS_USAGE.md device data）",
+      "total": 1046149
+    },
+    {
+      "host": "dev",
+      "project": "clinic",
+      "harness": "agy",
+      "session_id": "644ab763-99d3-47a7-89f8-f46f120f627e",
+      "date": "2026-12-30..2026-12-30",
+      "title": "Analyze data based on HARNESS_USAGE.md",
+      "reason": "Harness 用量统计元会话（Analyze data based on HARNESS_USAGE.md）",
+      "total": 290668
+    },
+    {
+      "host": "dev",
+      "project": "clinic30",
+      "harness": "agy",
+      "session_id": "66a3754f-6ea6-42e2-8aaf-b08389ce9ddd",
+      "date": "2026-12-30..2026-12-30",
+      "title": "Clinic Project Agent Usage Statistics",
+      "reason": "当前正在进行的本次统计会话（Clinic Project Agent Usage Statistics）",
+      "total": 885348
+    },
+    {
+      "host": "dev",
+      "project": "clinic30",
+      "harness": "agy",
+      "session_id": "a5d6b4a8-1192-4e33-94e4-17c3a0bad95c",
+      "date": "2026-12-25..2026-12-25",
+      "title": "字节跳动 AI 开发面试准备",
+      "reason": "非项目开发会话（字节跳动 AI 开发面试准备）",
+      "total": 3245188
+    }
+  ],
+  "opencode_session_v2_note": {
+    "sessions": 91,
+    "non_assistant_with_tokens": 1,
+    "msg_sum_diff_sessions": 87,
+    "db_total_sum": 1199736555,
+    "msg_total_sum": 1188892202
+  }
+}
