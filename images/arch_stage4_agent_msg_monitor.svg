@@ -61,6 +61,13 @@
       <circle cx="0" cy="-1" r="1.6" fill="#000000" stroke="none" />
       <circle cx="6" cy="-1" r="1.6" fill="#000000" stroke="none" />
     </g>
+
+    <!-- 8. Auth / Identity Icon (Classic Textbook Shield with Keyhole) -->
+    <g id="icon-auth" fill="#ffffff" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 0 -16 L 14 -11 V 0 C 14 9 7 14.5 0 17 C -7 14.5 -14 9 -14 0 V -11 Z" stroke-width="2.2" />
+      <circle cx="0" cy="-2.5" r="2.6" fill="#000000" stroke="none" />
+      <line x1="0" y1="0" x2="0" y2="6.5" stroke-width="2.2" />
+    </g>
   </defs>
 
   <!-- Pure white background -->
@@ -76,9 +83,11 @@
     <!-- 旧版钉钉前端 — proxy -->
     <line x1="425" y1="58" x2="425" y2="97" />
     <!-- proxy — 后端 (crosses boundary line) -->
-    <path d="M 425 139 L 425 252 L 305 252 L 305 271" />
+    <path d="M 425 139 L 425 252 L 295 252 L 295 271" />
     <!-- 管理前端 — 后端 -->
-    <path d="M 145 232 L 145 252 L 285 252 L 285 271" />
+    <path d="M 145 232 L 145 252 L 283 252 L 283 271" />
+    <!-- 后端 — Keycloak (CAS 认证) -->
+    <path d="M 307 271 L 307 262 L 485 262 L 485 274" />
     <!-- 探活监控 — 消息网关 (告警推送) -->
     <line x1="44" y1="312" x2="44" y2="360" />
     <!-- 后端 bottom bus -->
@@ -170,5 +179,12 @@
     <use href="#icon-im" />
     <text x="26" y="-2" font-size="13.5" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">NapCat</text>
     <text x="26" y="14" font-size="11" fill="#444444" font-family="monospace">QQ / OneBot</text>
+  </g>
+
+  <!-- Node 11: 统一认证 (Keycloak) -->
+  <g transform="translate(485, 294)">
+    <use href="#icon-auth" />
+    <text x="24" y="-2" font-size="13.5" font-weight="700" fill="#000000" font-family="FandolHei, 'Droid Sans Fallback', sans-serif">统一认证</text>
+    <text x="24" y="14" font-size="11" fill="#444444" font-family="monospace">Keycloak (CAS)</text>
   </g>
 </svg>
