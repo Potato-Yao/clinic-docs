@@ -121,3 +121,125 @@ Tagger Agent本身非常简单，是完全依赖Prompt实现的。它的系统�
 需要注意的是，消息网关在最初就进行了多账号、多平台设计。它可以同时管理若个个账号，每个账号有一个独立的消息队列；也可以接入非Onebot协议的账号，只需要有对应的驱动即可（不过目前消息网关只实现了Onebot驱动）。
 
 \section{AI使用情况说明}
+
+本项目的开工日期是2026年7月9日，但是9月15日时我电脑的文件系统突然损坏，导致我丢失了之前这段时间的harness使用记录。因此此处的报告是从9月17日开始计算的。
+
+本项目的整个开发过程共有70个活跃日，340个有效session，共计2766.38M的Token消耗，其中有2752.68M输入、13.75M输出，总体缓存命中率97.20\%。
+
+% 需要 booktabs 和 graphicx 宏包（bithesis 模板已默认加载）
+
+% ==================== 表 1：四大 Harness 总览 ====================
+\begin{table}[htbp]
+  \centering
+  \caption{四大 Harness 用量总览（单位：M tokens，统计时区为 UTC+8）}
+  \label{tab:harness-overview}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llrrrrrrrr}
+    \toprule
+    Harness & 活跃周期 & 活跃天数 & 会话数 & 非缓存输入 & 缓存读取 & 输出 & 总量 & 缓存命中率 & 总量占比 \\
+    \midrule
+    \texttt{codex}    & 2026-10-13 $\sim$ 12-01 & 31 & 196 & 57.30 & 1,273.52 &  5.75 & 1,336.57 & 95.7\% &  48.3\% \\
+    \texttt{opencode} & 2026-09-17 $\sim$ 11-26 & 38 &  91 &  7.21 & 1,175.77 &  5.91 & 1,188.89 & 99.4\% &  43.0\% \\
+    \texttt{pi}       & 2026-10-12 $\sim$ 12-23 & 15 &  42 &  6.14 &   187.17 &  1.51 &   194.81 & 96.8\% &   7.0\% \\
+    \texttt{agy}      & 2026-12-01 $\sim$ 12-27 & 13 &  19 &  6.30 &    39.22 &  0.58 &    46.10 & 86.2\% &   1.7\% \\
+    \midrule
+    \textbf{合计}     & 2026-09-17 $\sim$ 12-27 & \textbf{70} & \textbf{348} & \textbf{76.96} & \textbf{2,675.68} & \textbf{13.75} & \textbf{2,766.38} & \textbf{97.2\%} & \textbf{100.0\%} \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \par\vspace{2pt}
+  {\footnotesize 注：$1\,\mathrm{M} = 10^{6}$ tokens；输出均包含推理 token。}
+\end{table}
+
+% ==================== 表 2：按模型家族归并 ====================
+\begin{table}[htbp]
+  \centering
+  \caption{按模型家族归并的 Token 用量统计（单位：M tokens）}
+  \label{tab:model-family-usage}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    模型家族 & 型号数 & 非缓存输入 & 缓存读取 & 输出 & 总量 & 缓存命中率 & 总量占比 \\
+    \midrule
+    DeepSeek             & 3 & 63.04 & 2,419.25 & 12.28 & 2,494.56 & 97.5\% &  90.2\% \\
+    OpenAI (GPT / Codex) & 5 &  5.82 &   204.81 &  0.72 &   211.34 & 97.2\% &   7.6\% \\
+    Google Gemini        & 8 &  7.82 &    48.21 &  0.69 &    56.71 & 86.0\% &   2.1\% \\
+    Zhipu GLM            & 1 &  0.28 &     3.39 &  0.05 &     3.72 & 92.5\% &   0.1\% \\
+    Qwen                 & 1 &  0.01 &     0.04 &  0.00 &     0.05 & 80.2\% &   0.0\% \\
+    \midrule
+    \textbf{合计}        & \textbf{18} & \textbf{76.96} & \textbf{2,675.68} & \textbf{13.75} & \textbf{2,766.38} & \textbf{97.2\%} & \textbf{100.0\%} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+% 需要 booktabs 和 graphicx 宏包（bithesis 模板已默认加载）
+
+\begin{table}[htbp]
+  \centering
+  \caption{全部精确模型 Token 用量明细（按模型家族分组，单位：M tokens）}
+  \label{tab:model-detail-usage}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{llrrrrrr}
+    \toprule
+    模型 & 活跃日期范围 & 非缓存输入 & 缓存读取 & 输出 & 总量 & 缓存命中率 & 总量占比 \\
+    \midrule
+    % --- DeepSeek ---
+    \texttt{deepseek-flash}           & 2026-09-17 $\sim$ 12-23 & 15.88 & 1,973.29 & 10.05 & 1,999.21 & 99.2\% &  72.3\% \\
+    \texttt{deepseek-v4.1-flash}      & 2026-11-22 $\sim$ 12-18 & 47.04 &   442.41 &  2.19 &   491.64 & 90.4\% &  17.8\% \\
+    \texttt{deepseek-v4-flash}        & 2026-11-12              &  0.12 &     3.55 &  0.04 &     3.71 & 96.7\% &   0.1\% \\
+    \addlinespace[4pt]
+    % --- OpenAI (GPT / Codex) ---
+    \texttt{gpt-6.1-terra}            & 2026-11-11 $\sim$ 11-21 &  2.33 &   134.01 &  0.29 &   136.63 & 98.3\% &   4.9\% \\
+    \texttt{gpt-6.1-sol}              & 2026-11-11 $\sim$ 12-01 &  1.27 &    41.31 &  0.25 &    42.83 & 97.0\% &   1.5\% \\
+    \texttt{gpt-6-astra}              & 2026-10-13 $\sim$ 11-30 &  1.62 &    21.55 &  0.14 &    23.32 & 93.0\% &   0.8\% \\
+    \texttt{gpt-6.3-astra}            & 2026-12-18 $\sim$ 12-19 &  0.30 &     5.06 &  0.03 &     5.39 & 94.4\% &   0.2\% \\
+    \texttt{codex-auto-review}        & 2026-10-21 $\sim$ 11-26 &  0.30 &     2.87 &  0.01 &     3.17 & 90.6\% &   0.1\% \\
+    \addlinespace[4pt]
+    % --- Google Gemini ---
+    \texttt{gemini-4-neon-medium}     & 2026-12-09 $\sim$ 12-27 &  1.43 &    11.84 &  0.18 &    13.45 & 89.2\% &   0.5\% \\
+    \texttt{gemini-helium-high}       & 2026-12-21 $\sim$ 12-27 &  2.98 &     8.30 &  0.08 &    11.37 & 73.6\% &   0.4\% \\
+    \texttt{gemini-4-argon}           & 2026-11-26 $\sim$ 12-02 &  1.51 &     8.98 &  0.11 &    10.61 & 85.6\% &   0.4\% \\
+    \texttt{gemini-4-hydrogen-medium} & 2026-12-01              &  0.85 &     8.51 &  0.10 &     9.46 & 90.9\% &   0.3\% \\
+    \texttt{gemini-4-carbon-medium}   & 2026-12-02 $\sim$ 12-03 &  0.60 &     8.23 &  0.16 &     8.99 & 93.2\% &   0.3\% \\
+    \texttt{gemini-4-hydrogen-high}   & 2026-12-21              &  0.28 &     1.56 &  0.03 &     1.87 & 84.9\% &   0.1\% \\
+    \texttt{gemini-helium-medium}     & 2026-12-24              &  0.08 &     0.50 &  0.01 &     0.59 & 86.5\% &   0.0\% \\
+    \texttt{gemini-4-neon-high}       & 2026-12-18 $\sim$ 12-19 &  0.08 &     0.27 &  0.02 &     0.37 & 77.6\% &   0.0\% \\
+    \addlinespace[4pt]
+    % --- Zhipu GLM ---
+    \texttt{glm-5.3-flash}            & 2026-11-07 $\sim$ 11-08 &  0.28 &     3.39 &  0.05 &     3.72 & 92.5\% &   0.1\% \\
+    \addlinespace[4pt]
+    % --- Qwen ---
+    \texttt{qwen3.8-flash-next}       & 2026-11-03              &  0.01 &     0.04 &  0.00 &     0.05 & 80.2\% &   0.0\% \\
+    \midrule
+    \textbf{合计}                     & 2026-09-17 $\sim$ 12-27 & \textbf{76.96} & \textbf{2,675.68} & \textbf{13.75} & \textbf{2,766.38} & \textbf{97.2\%} & \textbf{100.0\%} \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \par\vspace{2pt}
+  {\footnotesize 注：$1\,\mathrm{M} = 10^{6}$ tokens；各组自上而下依次为 DeepSeek、OpenAI（GPT / Codex）、Google Gemini、Zhipu GLM 与 Qwen 家族，组内按总 Token 降序排列；输出均包含推理 token。}
+\end{table}
+
+% ==================== 表 3：按 Provider（上游渠道）汇总 ====================
+\begin{table}[htbp]
+  \centering
+  \caption{按 Provider（上游渠道）汇总的 Token 用量与记录费用（单位：M tokens）}
+  \label{tab:provider-usage}
+  \begin{tabular}{llrrrr}
+    \toprule
+    Provider & 使用 Harness & 总量 & 缓存命中率 & 总量占比 & 记录费用（USD） \\
+    \midrule
+    \texttt{deepseek}    & codex, opencode, pi & 2,001.13 & 99.2\% &  72.3\% & \$8.30 \\
+    \texttt{opencode-go} & codex, opencode, pi &   499.75 & 90.3\% &  18.1\% & \$6.11 \\
+    \texttt{openai}      & codex               &   205.95 & 97.3\% &   7.4\% & ---    \\
+    \texttt{google}      & agy                 &    46.10 & 86.2\% &   1.7\% & ---    \\
+    \texttt{tryst}       & pi                  &     9.68 & 92.5\% &   0.4\% & ---    \\
+    \texttt{zhipuai}     & opencode            &     3.72 & 92.5\% &   0.1\% & \$0.17 \\
+    \texttt{newapi}      & opencode            &     0.05 & 80.2\% &   0.0\% & ---    \\
+    \midrule
+    \textbf{合计}        & ---                 & \textbf{2,766.38} & \textbf{97.2\%} & \textbf{100.0\%} & \textbf{\$14.58} \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{2pt}
+  {\footnotesize 注：记录费用仅统计日志原生记录的非零计费项（主要来自 \texttt{home} 主机的 \texttt{opencode} 与 \texttt{pi}），其余渠道日志未记录费用。}
+\end{table}
